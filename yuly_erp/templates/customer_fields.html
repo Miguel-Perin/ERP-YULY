@@ -1,0 +1,8 @@
+<div class="split">
+<label>Nome (obrigatório)<input name="name" required value="{{request.form.get('name',customer.name if customer is defined else '')}}"></label>
+<label>Data de aniversário<input name="birthday" type="date" value="{{request.form.get('birthday',(customer.birthday or '') if customer is defined else '')}}"></label>
+<label>Telefone<input name="phone" type="tel" value="{{request.form.get('phone',(customer.phone or '') if customer is defined else '')}}"></label>
+<label>CPF<input name="cpf" value="{{request.form.get('cpf',(customer.cpf or '') if customer is defined else '')}}"></label>
+<label>Endereço<input name="address" value="{{request.form.get('address',(customer.address or '') if customer is defined else '')}}"></label>
+</div>
+<label>Observações<textarea name="notes" rows="3">{{request.form.get("notes",customer.notes if customer is defined else "")}}</textarea></label>

@@ -1,0 +1,4 @@
+<h1>Cadastro de clientes</h1>
+<form method="post" class="card">{% include 'customer_fields.html' %}<button>Salvar cliente</button></form>
+<section class="card scroll"><h2>Clientes cadastrados</h2>{% if rows %}<table><tr><th>Nome</th><th>Aniversário</th><th>Telefone</th><th>Peças compradas</th><th>Total comprado</th><th>Falta receber</th></tr>
+{% for r in rows %}<tr><td><a href="/customers/{{r.id}}">{{r.name}} · #{{r.id}}</a></td><td>{{r.birthday[8:] ~ '/' ~ r.birthday[5:7] if r.birthday else '—'}}</td><td>{{r.phone or '—'}}</td><td>{{r.pieces}}</td><td>{{r.total|brl}}</td><td>{{r.balance|brl}}</td></tr>{% endfor %}</table>{% else %}<p>Nenhuma cliente cadastrada.</p>{% endif %}</section>

@@ -1,0 +1,81 @@
+YULY RIOS ACESSÓRIOS FINOS
+Demonstração no Windows
+
+1. Salve este ZIP no computador, clique com o botão direito e escolha
+   Extrair Tudo. Abra a pasta extraída yuly_erp.
+2. Instale Python 3.12 ou superior caso ainda não esteja instalado.
+   Use https://www.python.org/downloads/windows/
+   O iniciador procura os comandos py e python disponíveis no Windows.
+3. Dê dois cliques em INICIAR_ERP.bat.
+4. Na primeira execução, aguarde a criação do ambiente e a instalação dos
+   componentes. Será necessária internet nessa etapa. Em seguida o teste
+   funciona localmente, sem hospedagem.
+5. O navegador abrirá http://127.0.0.1:5050. Se não abrir automaticamente,
+   digite esse endereço no navegador.
+6. Entre com o usuário Yuly e a senha YulyRios.
+7. Mantenha a janela aberta durante o teste. Para encerrar, pressione Ctrl+C
+   nessa janela. Para voltar ao sistema, execute INICIAR_ERP.bat novamente.
+
+DADOS DE TESTE
+O sistema começa com seis peças e três consignantes fictícias, com regras
+de 55%, de 30% mais R$ 30 por peça e de 30% do valor líquido.
+Use somente clientes e operações fictícias. A importação está desativada.
+
+TESTE SUGERIDO
+Abra Vendas, selecione DEMO-001, informe Cliente Teste, preço 100 e desconto
+0. Confirme a venda. Abra o recebimento da venda e registre 40. O repasse
+continua bloqueado. Receba os 60 restantes e consulte Financeiro. O repasse
+de R$ 55 será liberado. Registre o repasse e confira o status quitado.
+A peça vendida deixa de aparecer na seleção de peças disponíveis.
+Você pode abrir uma segunda janela do navegador para conferir o mesmo
+estoque. Atualize a página para ver alterações feitas na outra janela.
+
+PERSISTÊNCIA E BACKUP
+As operações ficam em %LOCALAPPDATA%\YulyRiosERP-Demo\erp-demo.sqlite3.
+A configuração do iniciador fica em acesso-local.json na mesma pasta. Mantenha essa
+pasta privada. Você pode abrir %LOCALAPPDATA%\YulyRiosERP-Demo na barra de
+endereços do Explorador de Arquivos para localizar os arquivos.
+Preserve essa pasta entre testes. Em Backup, exporte uma cópia dos dados.
+O backup exportado exclui as credenciais de acesso. Para copiar a pasta
+completa de dados, primeiro encerre o iniciador com Ctrl+C.
+
+SE ALGO IMPEDIR A ABERTURA
+Extraia o ZIP antes de iniciar. Confira que o Python é versão 3.12 ou
+superior. Na primeira execução, mantenha a conexão com a internet.
+Se a instalação de componentes falhar, confira a mensagem e execute de novo.
+Se o endereço já estiver em uso, confira se outra janela do ERP já está
+aberta. Evite iniciar várias cópias ao mesmo tempo.
+Envie a mensagem de erro se precisar de ajuda, ocultando a senha.
+
+VALIDAÇÃO
+O código Python e os fluxos de venda, recebimento, repasse, backup e
+persistência foram testados em ambiente Linux. O arquivo BAT e a abertura
+automática do navegador ainda precisam de validação no seu Windows.
+ACESSO NO IPHONE
+Feche o iniciador anterior. Para testar com dados fictícios na rede privada,
+execute INICIAR_IPHONE_WIFI.bat no Windows. Se o firewall perguntar, permita
+apenas na rede privada. No iPhone conectado ao mesmo Wi-Fi, abra no Safari
+o endereço exibido na janela. Mantenha o computador ligado durante o uso.
+Em Cadastro de produtos, use Tirar foto ou Escolher da galeria.
+INICIAR_ERP.bat continua disponível para acesso somente no computador.
+
+BACKUP DIARIO NO ONEDRIVE
+Extraia esta versao em uma pasta permanente. Abra o ERP uma vez e execute
+ATIVAR_BACKUP_ONEDRIVE.bat. Escolha a conta privada para guardar os arquivos.
+A primeira copia e imediata. A tarefa "Yuly Rios ERP - Backup OneDrive" roda
+as 20h com a conta Windows conectada, inclusive com o ERP fechado. Para mudar
+o horario ou suspender, abra o Agendador de Tarefas do Windows. Se mudar a
+pasta do aplicativo ou atualizar a versao, execute o ativador na nova pasta.
+A pasta OneDrive/Yuly Rios ERP/Backups guarda um ZIP por dia, sem exclusao
+automatica. Uma nova execucao no mesmo dia atualiza a copia daquele dia.
+Confira a sincronizacao no OneDrive. O ZIP inclui dados pessoais, as fotos,
+o programa e as configuracoes de acesso. Mantenha a pasta privada.
+
+RESTAURAR
+Feche o ERP. Extraia o ZIP do dia escolhido em uma nova pasta. Guarde uma
+copia da pasta atual %LOCALAPPDATA%\YulyRiosERP-Demo antes de restaurar.
+Com o ERP fechado, renomeie a pasta de dados atual para guarda-la e crie
+uma nova YulyRiosERP-Demo no mesmo local. Copie para dentro dela os dois
+arquivos da pasta dados do ZIP. Na pasta yuly_erp extraida, execute
+INICIAR_ERP.bat. A instalacao reconstroi as dependencias. Confira vendas e
+fotos antes de ativar novamente o backup. O banco ativo fica no Windows.

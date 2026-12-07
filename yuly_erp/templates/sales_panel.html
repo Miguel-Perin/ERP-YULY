@@ -1,0 +1,9 @@
+<h1>Painel de vendas</h1><button type="button" class="print-report">Imprimir / salvar PDF</button><script src="/static/print.js" defer></script>
+<section class="card"><form method="get"><label>Ano <input type="number" name="year" value="{{year}}" min="1000" max="9999" required></label><button>Consultar ano</button></form>
+<h2>Vendas líquidas em {{year}} · {{net|brl}}</h2>
+<div class="scroll"><table><thead><tr><th>Mês</th><th>Vendas</th><th>Peças</th><th>Venda bruta</th><th>Descontos</th><th>Venda líquida</th><th>Lucro do mês</th></tr></thead><tbody>
+{% for label in months %}{% set m='%s-%02d'|format(year,loop.index) %}{% set r=totals.get(m,{}) %}
+<tr {% if m==selected %}class="selected-month"{% endif %}><th><a href="{{url_for('sales_panel',year=year,month=m)}}#movimentos">{{label}}</a></th><td>{{r.get('sales',0)}}</td><td>{{r.get('pieces',0)}}</td>{% for key in ('gross','discount','net') %}<td>{{r.get(key,0)|brl}}</td>{% endfor %}<td>{{results.get(m,{}).get('profit',0)|brl}}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section id="movimentos" class="card scroll"><h2>Peças vendidas · {{months[selected[-2:]|int-1]}} de {{year}}</h2><p><a href="{{url_for('finance',month=selected)}}">Abrir DRE deste mês</a></p>
+{% if details %}<table><tr><th>Dia</th><th>Cliente</th><th>Código</th><th>Peça</th><th>Venda líquida</th></tr>{% for r in details %}<tr><td>{{r.sale_date[-2:]}}</td><td>{{r.name}}</td><td>{{r.code}}</td><td>{{r.description}}</td><td>{{r.net_cents|brl}}</td></tr>{% endfor %}</table>{% else %}<p>Nenhuma venda registrada neste mês.</p>{% endif %}</section>

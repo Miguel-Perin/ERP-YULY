@@ -1,0 +1,18 @@
+body{background:var(--bg);font-size:16px}body:has(.side){padding-left:238px}.side{position:fixed;inset:0 auto 0 0;width:238px;background:var(--deep);color:#fff;display:block;padding:28px 18px;overflow:auto}.side strong{font:32px var(--font-body)}.side small{color:var(--tint)}.side nav{display:grid;gap:3px;margin-top:32px}.side a{color:white;padding:10px 9px;border-radius:6px}.side a:hover,.side a[aria-current=page]{background:var(--accent)}.side form button{background:transparent;color:white}.goal{border-top:3px solid var(--orange);border-radius:10px;background:white;padding:18px 24px;border-bottom:1px solid var(--line)}.goal strong{font:24px var(--font-body)}.goal p{margin:8px 0}.goal progress{width:100%;accent-color:var(--accent)}.product-fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.product-fields input,.product-fields select{margin-top:6px}.card{min-width:0}button{background:var(--accent)}main{max-width:1500px}.side details summary{display:none}.side details nav{display:grid}@media(max-width:1100px){.product-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){body:has(.side){padding:0}.side{position:static;width:auto;padding:14px 18px}.side nav{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-top:12px}.side a{white-space:nowrap}.product-fields{grid-template-columns:repeat(2,minmax(0,1fr))}main{margin:16px auto}}@media(max-width:430px){.product-fields{grid-template-columns:1fr}}
+.brand{display:block;background:white;border-radius:8px;text-align:center}.brand img{display:block;object-fit:contain;width:100%;height:100px}@media(max-width:760px){.brand{width:150px}.brand img{height:55px}}
+button, input, select, textarea, option { font-family: var(--font-body); }
+button:hover { background: var(--deep); }
+.side form button:hover { background: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.side :focus-visible { outline-color: var(--tint); }
+.selected-month { background: var(--tint); }
+.cash-year th,.cash-year td{white-space:nowrap}.cash-year th:first-child{position:sticky;left:0;background:var(--surface)}.cash-year td{text-align:right}
+.goal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}.goal-stats b{display:block}
+[hidden]{display:none!important}textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit}
+@media print{.side,form,main>header{display:none!important}.scroll{overflow:visible}body,main{width:auto;margin:0}.card{break-inside:auto}tr{break-inside:avoid}}
+
+.nav-toggle{display:none}fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;margin:15px 0}input[type=file]{max-width:100%}summary{cursor:pointer}
+@media(max-width:760px){.side{display:flex;justify-content:space-between;align-items:center}.nav-toggle{display:block;margin:0}.side nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.side nav a{white-space:normal;min-height:44px}.side:has(.nav-toggle[aria-expanded=false]) nav{display:none}main{padding-bottom:max(16px,env(safe-area-inset-bottom))}.scroll{-webkit-overflow-scrolling:touch}summary{padding:10px 0}}
+
+.print-context{display:none}
+@media print{@page{size:A4 landscape;margin:10mm}body:has(.side){padding:0}main{max-width:none;padding:0;margin:0}.goal,.print-report,.nav-toggle,main p>a:only-child{display:none}.print-context{display:block}.card{margin:6px 0;padding:6px}.scroll{overflow:visible}.grid{display:flex;flex-wrap:wrap;gap:6px}td,th{font-size:9pt;padding:4px}thead{display:table-header-group}.kpi{font-size:14pt}a{color:inherit}}
