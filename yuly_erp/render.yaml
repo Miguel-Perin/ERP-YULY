@@ -17,7 +17,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ERP_ADMIN_USER
-        value: admin
+        value: Yuly
       - key: ERP_ADMIN_PASSWORD
         sync: false
       - key: ERP_DB

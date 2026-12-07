@@ -16,7 +16,7 @@ O arquivo render.yaml configura um serviço Python no Render com um disco persis
 2. No Render, conecte o repositório privado e crie um Blueprint a partir de render.yaml.
 3. Revise o custo e autorize a contratação somente se concordar. Informe ERP_ADMIN_PASSWORD com pelo menos 12 caracteres. A chave da sessão é gerada pelo serviço.
 4. Mantenha uma única instância do servidor com o disco persistente. O banco SQLite fica em /var/data/erp-demo.sqlite3. Arquivos colocados fora do disco podem ser perdidos em reinicializações e novas implantações.
-5. Abra a URL HTTPS fornecida pelo serviço nos dois iPhones. Entre com admin e a senha configurada. Use apenas dados fictícios.
+5. Abra a URL HTTPS fornecida pelo serviço nos dois iPhones. Entre com Yuly e a senha configurada em ERP_ADMIN_PASSWORD. Use apenas dados fictícios.
 6. Em ambos os aparelhos, tente vender a mesma peça. Confirme que apenas uma venda foi aceita. Registre um recebimento parcial, conclua o recebimento e registre o repasse. Atualize a página do outro aparelho a cada etapa.
 
 Referências de implantação e planos em https://render.com/docs/blueprint-spec e https://render.com/docs/compute-plans. Preços em https://render.com/pricing.

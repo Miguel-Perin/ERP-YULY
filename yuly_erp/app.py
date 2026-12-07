@@ -95,9 +95,12 @@ def init():
    c.execute('INSERT OR IGNORE INTO suppliers(name,rate_bp,extra_cents) VALUES (?,?,?)',(name,rate,extra))
   c.execute("INSERT OR IGNORE INTO suppliers(name,rate_bp,extra_cents) VALUES ('YuBolsas',0,0)")
   c.execute("INSERT OR IGNORE INTO locations(name) VALUES ('Loja principal')")
-  if not c.execute('SELECT 1 FROM users').fetchone():
-   user=os.environ.get('ERP_ADMIN_USER','admin');pwd=os.environ.get('ERP_ADMIN_PASSWORD')
-   if not pwd or len(pwd) < 12:raise RuntimeError('Configure ERP_ADMIN_PASSWORD com pelo menos 12 caracteres.')
+  user=os.environ.get('ERP_ADMIN_USER','admin');pwd=os.environ.get('ERP_ADMIN_PASSWORD')
+  if not pwd or len(pwd) < 12:raise RuntimeError('Configure ERP_ADMIN_PASSWORD com pelo menos 12 caracteres.')
+  row=c.execute('SELECT id FROM users LIMIT 1').fetchone()
+  if row:
+   c.execute('UPDATE users SET username=?,password_hash=? WHERE id=?',(user,generate_password_hash(pwd),row['id']))
+  else:
    c.execute('INSERT INTO users(username,password_hash) VALUES (?,?)',(user,generate_password_hash(pwd)))
 
 def auth(f):
